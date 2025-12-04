@@ -7,39 +7,39 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* Light theme (alapértelmezett) */
-            --primary: #8a2be2; /* Vibráns lila */
-            --secondary: #9b30ff; /* Világosabb lila */
-            --accent: #da70d6; /* Rózsaszínes lila */
-            --dark: #1a1029; /* Mély lilás-fekete */
-            --darker: #140c1f; /* Még sötétebb lilás */
-            --light: #f5f0ff; /* Nagyon világos lilás */
-            --gray: #e6e0ff; /* Világos lilás szürke */
-            --card-bg: #ffffff;
-            --text: #2d1b47; /* Mély lilás szöveg */
-            --bg-primary: linear-gradient(135deg, #f9f5ff 0%, #f0e6ff 100%);
-            --shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
-            --glow: 0 0 20px rgba(138, 43, 226, 0.3);
+            /* Light theme (Moon palette - világos téma) */
+            --primary: #6667AB; /* Mély lila-kék */
+            --secondary: #7B337E; /* Mély lila */
+            --accent: #F5D5E0; /* Világos rózsaszín */
+            --dark: #210635; /* Sötétlila */
+            --darker: #0D0219; /* Majdnem fekete lila */
+            --light: #F9F0F5; /* Világos rózsaszín-lila */
+            --gray: #E6DAF0; /* Világos lila szürke */
+            --card-bg: #FFFFFF;
+            --text: #420D4B; /* Mély lila szöveg */
+            --bg-primary: linear-gradient(135deg, #F9F0F5 0%, #F5D5E0 100%);
+            --shadow: 0 10px 30px rgba(102, 103, 171, 0.15);
+            --glow: 0 0 20px rgba(102, 103, 171, 0.2);
             --header-bg: rgba(255, 255, 255, 0.95);
             --footer-bg: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
         }
         
         [data-theme="dark"] {
-            /* Dark theme */
-            --primary: #9c4dff;
-            --secondary: #b366ff;
-            --accent: #e68fff;
-            --dark: #0a0615;
-            --darker: #05030a;
-            --light: #1a1029;
-            --gray: #2d1b47;
-            --card-bg: #231734;
-            --text: #e6d6ff;
-            --bg-primary: linear-gradient(135deg, #0a0615 0%, #140c1f 100%);
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            --glow: 0 0 20px rgba(156, 77, 255, 0.4);
-            --header-bg: rgba(26, 16, 41, 0.95);
-            --footer-bg: linear-gradient(135deg, #0a0615 0%, #05030a 100%);
+            /* Dark theme (Moon palette - sötét téma) */
+            --primary: #7B337E; /* Lila */
+            --secondary: #6667AB; /* Lila-kék */
+            --accent: #F5D5E0; /* Világos rózsaszín */
+            --dark: #210635; /* Sötét lila */
+            --darker: #0A0310; /* Mély fekete-lila */
+            --light: #1A0A24; /* Sötét lila háttér */
+            --gray: #2D1B3A; /* Sötét lila szürke */
+            --card-bg: #2A1337;
+            --text: #F5D5E0; /* Világos rózsaszín szöveg */
+            --bg-primary: linear-gradient(135deg, #1A0A24 0%, #210635 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --glow: 0 0 20px rgba(123, 51, 126, 0.4);
+            --header-bg: rgba(42, 19, 55, 0.95);
+            --footer-bg: linear-gradient(135deg, #0A0310 0%, #210635 100%);
         }
         
         * {
@@ -80,14 +80,14 @@
             box-shadow: var(--shadow);
             backdrop-filter: blur(10px);
             transition: all 0.4s ease;
-            border-bottom: 2px solid rgba(var(--primary-rgb), 0.2);
+            border-bottom: 2px solid rgba(123, 51, 126, 0.2);
         }
         
         header.scrolled {
             padding: 0.7rem 0;
             background-color: var(--header-bg);
             opacity: 0.98;
-            border-bottom: 2px solid rgba(var(--primary-rgb), 0.3);
+            border-bottom: 2px solid rgba(123, 51, 126, 0.3);
         }
         
         .header-content {
@@ -191,18 +191,18 @@
         }
         
         .theme-label .fa-sun {
-            color: #ffd700;
+            color: #FFD700;
         }
         
         .theme-label .fa-moon {
-            color: #f5f0ff;
+            color: var(--accent);
         }
         
         .theme-ball {
             position: absolute;
             width: 25px;
             height: 25px;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             border-radius: 50%;
             transition: transform 0.3s ease;
             transform: translateX(0);
@@ -228,7 +228,7 @@
             padding: 12rem 0 8rem;
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+            border-bottom: 1px solid rgba(123, 51, 126, 0.1);
         }
         
         #particles-canvas {
@@ -250,7 +250,7 @@
             font-size: 3.5rem;
             margin-bottom: 1.5rem;
             font-weight: 800;
-            background: linear-gradient(to right, var(--primary), var(--accent));
+            background: linear-gradient(to right, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -262,7 +262,7 @@
             max-width: 700px;
             margin: 0 auto 3rem;
             color: var(--text);
-            opacity: 0.9;
+            opacity: 0.8;
         }
         
         .btn {
@@ -289,7 +289,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
             z-index: -1;
             transition: opacity 0.4s ease;
             opacity: 0;
@@ -301,8 +301,8 @@
         
         .btn:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(var(--primary-rgb), 0.25), var(--glow);
-            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 30px rgba(102, 103, 171, 0.25), var(--glow);
+            border-color: rgba(245, 213, 224, 0.3);
         }
         
         /* Portfólió rész */
@@ -363,7 +363,7 @@
             opacity: 0;
             transform: translateY(40px) scale(0.95);
             position: relative;
-            border: 2px solid rgba(var(--primary-rgb), 0.1);
+            border: 2px solid rgba(123, 51, 126, 0.1);
         }
         
         .portfolio-item.visible {
@@ -373,13 +373,13 @@
         
         .portfolio-item:hover {
             transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(var(--primary-rgb), 0.2), var(--glow);
-            border-color: rgba(var(--primary-rgb), 0.4);
+            box-shadow: 0 25px 50px rgba(102, 103, 171, 0.2), var(--glow);
+            border-color: rgba(123, 51, 126, 0.4);
         }
         
         .portfolio-img {
             height: 220px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -396,7 +396,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(245, 213, 224, 0.1);
             opacity: 0;
             transition: opacity 0.4s ease;
         }
@@ -472,13 +472,31 @@
             color: var(--secondary);
         }
         
+        /* Tech stack badge-ek */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: rgba(123, 51, 126, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(123, 51, 126, 0.2);
+        }
+        
         /* Lábléc */
         footer {
             background: var(--footer-bg);
-            color: #e6d6ff;
+            color: #F5D5E0;
             padding: 3rem 0;
             text-align: center;
-            border-top: 2px solid rgba(var(--primary-rgb), 0.3);
+            border-top: 2px solid rgba(123, 51, 126, 0.3);
         }
         
         .social-links {
@@ -493,18 +511,18 @@
             justify-content: center;
             width: 45px;
             height: 45px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #e6d6ff;
+            background-color: rgba(245, 213, 224, 0.1);
+            color: #F5D5E0;
             border-radius: 50%;
             margin: 0 0.7rem;
             text-decoration: none;
             transition: all 0.3s;
             backdrop-filter: blur(5px);
-            border: 1px solid rgba(var(--primary-rgb), 0.3);
+            border: 1px solid rgba(123, 51, 126, 0.3);
         }
         
         .social-links a:hover {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
             transform: translateY(-5px) scale(1.1);
             box-shadow: var(--glow);
@@ -512,7 +530,7 @@
         }
         
         footer p {
-            color: #c9b3ff;
+            color: #F5D5E0;
             opacity: 0.8;
         }
         
@@ -538,31 +556,27 @@
         }
         
         /* Dark theme specifikus stílusok */
-        [data-theme="dark"] body {
-            color-scheme: dark;
-        }
-        
         [data-theme="dark"] .portfolio-content p {
-            color: #c9b3ff;
+            color: #E6C6D4;
         }
         
         /* Rendszerpreferencia alapján automatikus beállítás */
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --primary: #9c4dff;
-                --secondary: #b366ff;
-                --accent: #e68fff;
-                --dark: #0a0615;
-                --darker: #05030a;
-                --light: #1a1029;
-                --gray: #2d1b47;
-                --card-bg: #231734;
-                --text: #e6d6ff;
-                --bg-primary: linear-gradient(135deg, #0a0615 0%, #140c1f 100%);
-                --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-                --glow: 0 0 20px rgba(156, 77, 255, 0.4);
-                --header-bg: rgba(26, 16, 41, 0.95);
-                --footer-bg: linear-gradient(135deg, #0a0615 0%, #05030a 100%);
+                --primary: #7B337E;
+                --secondary: #6667AB;
+                --accent: #F5D5E0;
+                --dark: #210635;
+                --darker: #0A0310;
+                --light: #1A0A24;
+                --gray: #2D1B3A;
+                --card-bg: #2A1337;
+                --text: #F5D5E0;
+                --bg-primary: linear-gradient(135deg, #1A0A24 0%, #210635 100%);
+                --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+                --glow: 0 0 20px rgba(123, 51, 126, 0.4);
+                --header-bg: rgba(42, 19, 55, 0.95);
+                --footer-bg: linear-gradient(135deg, #0A0310 0%, #210635 100%);
             }
         }
         
@@ -646,6 +660,10 @@
                 top: 0.8rem;
                 right: 3.5rem;
             }
+            
+            .portfolio-grid {
+                gap: 1.5rem;
+            }
         }
         
         /* Speciális animációk */
@@ -672,6 +690,23 @@
         .delay-5 {
             animation-delay: 1s;
         }
+        
+        /* Extra stílusok a paletta alkalmazásához */
+        .moon-gradient {
+            background: linear-gradient(135deg, #6667AB, #7B337E, #420D4B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .accent-bg {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .primary-border {
+            border-color: var(--primary);
+        }
     </style>
 </head>
 <body>
@@ -680,13 +715,14 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <i class="fas fa-code"></i>
+                    <i class="fas fa-moon"></i>
                     <span>Portfólió</span>
                 </div>
                 <nav>
                     <ul id="nav-menu">
                         <li><a href="#home" class="active">Kezdőlap</a></li>
                         <li><a href="#portfolio">Portfólió</a></li>
+                        <li><a href="#contact">Kapcsolat</a></li>
                     </ul>
                 </nav>
                 <!-- Téma váltó gomb -->
@@ -710,9 +746,11 @@
         <canvas id="particles-canvas"></canvas>
         <div class="container">
             <div class="hero-content">
-                <h1>Webfejlesztői Portfólió</h1>
-                <p>Üdvözöllek a portfóliómban! Itt bemutatom legjobb weboldalaimat, amelyeket eddig készítettem.</p>
-                <a href="#portfolio" class="btn floating">Nézd meg a munkáim</a>
+                <h1>Webfejlesztői <span class="moon-gradient">Portfólió</span></h1>
+                <p>Üdvözöllek a portfóliómban! Kreatív weboldalakat és játékokat fejlesztek modern technológiákkal.</p>
+                <a href="#portfolio" class="btn floating">
+                    <i class="fas fa-star"></i> Nézd meg a munkáim
+                </a>
             </div>
         </div>
     </section>
@@ -721,10 +759,11 @@
     <section class="portfolio" id="portfolio">
         <div class="container">
             <div class="section-title">
-                <h2>Portfólió</h2>
+                <h2><span class="moon-gradient">Portfólió</span> Munkáim</h2>
+                <p style="margin-top: 1rem; color: var(--text); opacity: 0.8;">Fedezd fel legjobb webes projektjeimet</p>
             </div>
             <div class="portfolio-grid">
-                <!-- Portfólió elemek -->
+                <!-- Portfólió elemek - mindegyikhez tech stack hozzáadva -->
                 <div class="portfolio-item delay-1">
                     <div class="portfolio-img">
                         <i class="fas fa-table-tennis-paddle-ball"></i>
@@ -732,6 +771,11 @@
                     <div class="portfolio-content">
                         <h3>Tennisz játék</h3>
                         <p>Interaktív tennisz játék JavaScript-ben, amely a böngészőben játszható.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/tenisz/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -743,6 +787,12 @@
                     <div class="portfolio-content">
                         <h3>Színözön</h3>
                         <p>Kreatív színes webes alkalmazás, amely lehetővé teszi a színek keverését és mentését.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Canvas</span>
+                        </div>
                         <a href="https://tthleila.github.io/szinozon/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -754,6 +804,11 @@
                     <div class="portfolio-content">
                         <h3>2048</h3>
                         <p>Népszerű 2048 játék webes változata, reszponzív designnal.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/2048/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -765,6 +820,11 @@
                     <div class="portfolio-content">
                         <h3>Szöveges kalandjáték</h3>
                         <p>Interaktív szöveges kalandjáték, amely a felhasználó döntéseit követi.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/szovegeskalandjatek/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -776,6 +836,11 @@
                     <div class="portfolio-content">
                         <h3>Szókereső</h3>
                         <p>Szókereső játék, amelyben a felhasználónak meg kell találnia a rejtett szavakat.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/szokereso/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -787,6 +852,12 @@
                     <div class="portfolio-content">
                         <h3>SzakmaFeszt</h3>
                         <p>Oktatási esemény weboldala, amely információkat nyújt a résztvevők számára.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
                         <a href="https://tthleila.github.io/szakmafeszt/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -798,6 +869,11 @@
                     <div class="portfolio-content">
                         <h3>Snake</h3>
                         <p>Klasszikus Snake játék modern megközelítésben, JavaScript-ben megvalósítva.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/snake/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -809,6 +885,11 @@
                     <div class="portfolio-content">
                         <h3>Memória</h3>
                         <p>Memória játék, amely fejleszti a koncentrációt és a memóriát.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/memoria/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -820,6 +901,11 @@
                     <div class="portfolio-content">
                         <h3>Malom</h3>
                         <p>Klasszikus malom játék digitális változata két játékos részére.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/malom/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -831,6 +917,12 @@
                     <div class="portfolio-content">
                         <h3>Másodfokú egyenlet</h3>
                         <p>Eszköz másodfokú egyenletek megoldásához és vizualizációjához.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Math.js</span>
+                        </div>
                         <a href="https://tthleila.github.io/masodfokuegyenlet/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -842,6 +934,11 @@
                     <div class="portfolio-content">
                         <h3>Kalandjáték & Igaz/Hamis</h3>
                         <p>Kombinált játék, amely egyesíti a kalandjátékot és az igaz/hamis kérdéseket.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
                         <a href="https://tthleila.github.io/szkjigazhamis/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -853,9 +950,32 @@
                     <div class="portfolio-content">
                         <h3>MMTK Judo</h3>
                         <p>Sportegyesület weboldala a judo szakosztály számára.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
                         <a href="https://tthleila.github.io/mmtkjudo/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kapcsolat rész -->
+    <section id="contact" style="padding: 6rem 0; background: var(--light);">
+        <div class="container">
+            <div class="section-title">
+                <h2><span class="moon-gradient">Kapcsolat</span></h2>
+                <p style="margin-top: 1rem; max-width: 600px; margin: 1rem auto 0; color: var(--text); opacity: 0.8;">
+                    Érdeklődnél a munkáim iránt? Keress bátran!
+                </p>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="mailto:tothleilaanasztazia@gmail.com" class="btn" style="font-size: 1.1rem;">
+                    <i class="fas fa-paper-plane"></i> Email küldése
+                </a>
             </div>
         </div>
     </section>
@@ -864,17 +984,22 @@
     <footer>
         <div class="container">
             <div class="social-links">
-                <a href="https://github.com/tthleila" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="mailto:tothleilaanasztazia@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/tthleila" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:tothleilaanasztazia@gmail.com" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="#" title="LinkedIn" style="cursor: not-allowed; opacity: 0.7;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
             </div>
-            <p>&copy; 2025 Tóth Leila Portfólió. Minden jog fenntartva.</p>
+            <p style="margin-top: 1rem;">Tóth Leila &copy; 2025 | Moon Theme Portfólió</p>
         </div>
     </footer>
 
     <script>
-        // Canvas-alapú modern részecskerendszer
+        // Canvas-alapú modern részecskerendszer a Moon palettával
         class ParticleSystem {
             constructor(canvas) {
                 this.canvas = canvas;
@@ -899,7 +1024,7 @@
                 });
                 
                 // Részecskék generálása
-                this.createParticles(80);
+                this.createParticles(70);
             }
             
             resize() {
@@ -910,21 +1035,22 @@
             createParticles(count) {
                 this.particles = [];
                 const colors = [
-                    '#8a2be2', // Lila
-                    '#9b30ff', // Világosabb lila
-                    '#da70d6', // Rózsaszínes lila
-                    '#9370db'  // Közép lilás
+                    '#6667AB', // Lila-kék
+                    '#7B337E', // Mély lila
+                    '#420D4B', // Sötét lila
+                    '#F5D5E0', // Világos rózsaszín
+                    '#210635'  // Sötét lila
                 ];
                 
                 for (let i = 0; i < count; i++) {
                     this.particles.push({
                         x: Math.random() * this.canvas.width,
                         y: Math.random() * this.canvas.height,
-                        size: Math.random() * 3 + 1,
-                        speedX: Math.random() * 2 - 1,
-                        speedY: Math.random() * 2 - 1,
+                        size: Math.random() * 2.5 + 0.5,
+                        speedX: Math.random() * 1.5 - 0.75,
+                        speedY: Math.random() * 1.5 - 0.75,
                         color: colors[Math.floor(Math.random() * colors.length)],
-                        originalSize: Math.random() * 3 + 1
+                        originalSize: Math.random() * 2.5 + 0.5
                     });
                 }
             }
@@ -943,10 +1069,12 @@
                         const dy = particle.y - otherParticle.y;
                         const distance = Math.sqrt(dx * dx + dy * dy);
                         
-                        if (distance < 100) {
+                        if (distance < 120) {
                             this.ctx.beginPath();
-                            this.ctx.strokeStyle = `rgba(138, 43, 226, ${0.2 * (1 - distance/100)})`;
-                            this.ctx.lineWidth = 0.5;
+                            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                            const opacity = currentTheme === 'dark' ? 0.1 : 0.15;
+                            this.ctx.strokeStyle = `rgba(123, 51, 126, ${opacity * (1 - distance/120)})`;
+                            this.ctx.lineWidth = 0.3;
                             this.ctx.moveTo(particle.x, particle.y);
                             this.ctx.lineTo(otherParticle.x, otherParticle.y);
                             this.ctx.stroke();
@@ -958,8 +1086,8 @@
             updateParticles() {
                 this.particles.forEach(particle => {
                     // Mozgás
-                    particle.x += particle.speedX * 0.5;
-                    particle.y += particle.speedY * 0.5;
+                    particle.x += particle.speedX * 0.4;
+                    particle.y += particle.speedY * 0.4;
                     
                     // Egér közelében - megnöveljük a méretet
                     const dx = this.mouse.x - particle.x;
@@ -967,11 +1095,11 @@
                     const distance = Math.sqrt(dx * dx + dy * dy);
                     
                     if (distance < this.mouse.radius) {
-                        particle.size = Math.min(particle.originalSize * 2, 6);
+                        particle.size = Math.min(particle.originalSize * 2.5, 5);
                         // Tasítás az egeremtől
                         const force = (this.mouse.radius - distance) / this.mouse.radius;
-                        particle.x -= dx * force * 0.05;
-                        particle.y -= dy * force * 0.05;
+                        particle.x -= dx * force * 0.03;
+                        particle.y -= dy * force * 0.03;
                     } else {
                         particle.size = particle.originalSize;
                     }
@@ -992,11 +1120,11 @@
                 const gradient = this.ctx.createLinearGradient(0, 0, this.canvas.width, this.canvas.height);
                 const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
                 if (currentTheme === 'dark') {
-                    gradient.addColorStop(0, 'rgba(26, 16, 41, 0.1)');
-                    gradient.addColorStop(1, 'rgba(20, 12, 31, 0.05)');
+                    gradient.addColorStop(0, 'rgba(26, 10, 36, 0.1)');
+                    gradient.addColorStop(1, 'rgba(33, 13, 53, 0.05)');
                 } else {
-                    gradient.addColorStop(0, 'rgba(240, 230, 255, 0.1)');
-                    gradient.addColorStop(1, 'rgba(230, 214, 255, 0.05)');
+                    gradient.addColorStop(0, 'rgba(249, 240, 245, 0.1)');
+                    gradient.addColorStop(1, 'rgba(245, 213, 224, 0.05)');
                 }
                 this.ctx.fillStyle = gradient;
                 this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -1054,6 +1182,17 @@
                     document.body.style.transition = 'opacity 0.3s ease';
                     document.body.style.opacity = 1;
                 }, 10);
+                
+                // Moon ikon váltása
+                const moonIcon = document.querySelector('.logo i');
+                if (moonIcon) {
+                    moonIcon.style.transition = 'transform 0.5s ease';
+                    if (theme === 'dark') {
+                        moonIcon.style.transform = 'rotate(180deg)';
+                    } else {
+                        moonIcon.style.transform = 'rotate(0deg)';
+                    }
+                }
             }
         }
 
@@ -1141,7 +1280,7 @@
             // Portfólió elemek animációjának késleltetése
             const portfolioItems = document.querySelectorAll('.portfolio-item');
             portfolioItems.forEach((item, index) => {
-                item.style.transitionDelay = `${index * 0.1}s`;
+                item.style.transitionDelay = `${index * 0.08}s`;
             });
             
             // Részecskerendszer inicializálása
@@ -1153,9 +1292,9 @@
             // Téma kezelő inicializálása
             new ThemeManager();
             
-            // Opcionális: Témaváltás billentyűparancs (Ctrl/Cmd + T)
+            // Opcionális: Témaváltás billentyűparancs (Ctrl/Cmd + M)
             document.addEventListener('keydown', (e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === 't') {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
                     e.preventDefault();
                     const themeManager = new ThemeManager();
                     const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -1163,6 +1302,12 @@
                     localStorage.setItem('theme', newTheme);
                     document.getElementById('theme-toggle').checked = newTheme === 'dark';
                 }
+            });
+            
+            // Tech stack animáció
+            const techTags = document.querySelectorAll('.tech-tag');
+            techTags.forEach((tag, index) => {
+                tag.style.animationDelay = `${index * 0.1}s`;
             });
         });
     </script>
