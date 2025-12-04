@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólió | Webfejlesztő</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light theme (alapértelmezett) */
+            --primary: #8a2be2; /* Vibráns lila */
+            --secondary: #9b30ff; /* Világosabb lila */
+            --accent: #da70d6; /* Rózsaszínes lila */
+            --dark: #1a1029; /* Mély lilás-fekete */
+            --darker: #140c1f; /* Még sötétebb lilás */
+            --light: #f5f0ff; /* Nagyon világos lilás */
+            --gray: #e6e0ff; /* Világos lilás szürke */
+            --card-bg: #ffffff;
+            --text: #2d1b47; /* Mély lilás szöveg */
+            --bg-primary: linear-gradient(135deg, #f9f5ff 0%, #f0e6ff 100%);
+            --shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
+            --glow: 0 0 20px rgba(138, 43, 226, 0.3);
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --footer-bg: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+        }
+        
+        [data-theme="dark"] {
+            /* Dark theme */
+            --primary: #9c4dff;
+            --secondary: #b366ff;
+            --accent: #e68fff;
+            --dark: #0a0615;
+            --darker: #05030a;
+            --light: #1a1029;
+            --gray: #2d1b47;
+            --card-bg: #231734;
+            --text: #e6d6ff;
+            --bg-primary: linear-gradient(135deg, #0a0615 0%, #140c1f 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 20px rgba(156, 77, 255, 0.4);
+            --header-bg: rgba(26, 16, 41, 0.95);
+            --footer-bg: linear-gradient(135deg, #0a0615 0%, #05030a 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Fejléc */
+        header {
+            background-color: var(--header-bg);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border-bottom: 2px solid rgba(var(--primary-rgb), 0.2);
+        }
+        
+        header.scrolled {
+            padding: 0.7rem 0;
+            background-color: var(--header-bg);
+            opacity: 0.98;
+            border-bottom: 2px solid rgba(var(--primary-rgb), 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+            transition: all 0.5s ease;
+        }
+        
+        .logo:hover i {
+            transform: rotate(360deg) scale(1.2);
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        /* Téma váltó stílusok */
+        .theme-switcher {
+            margin-left: 2rem;
+        }
+        
+        .theme-checkbox {
+            display: none;
+        }
+        
+        .theme-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 70px;
+            height: 35px;
+            background: var(--gray);
+            border-radius: 50px;
+            padding: 5px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            overflow: hidden;
+        }
+        
+        .theme-label i {
+            font-size: 18px;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-label .fa-sun {
+            color: #ffd700;
+        }
+        
+        .theme-label .fa-moon {
+            color: #f5f0ff;
+        }
+        
+        .theme-ball {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: var(--primary);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            transform: translateX(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-checkbox:checked + .theme-label .theme-ball {
+            transform: translateX(35px);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero rész */
+        .hero {
+            background: var(--bg-primary);
+            color: var(--text);
+            text-align: center;
+            padding: 12rem 0 8rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+        }
+        
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--text);
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            border: none;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 2px solid transparent;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            z-index: -1;
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(var(--primary-rgb), 0.25), var(--glow);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Portfólió rész */
+        .portfolio {
+            padding: 8rem 0;
+            background-color: var(--light);
+            position: relative;
+        }
+        
+        .portfolio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .portfolio-item {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            position: relative;
+            border: 2px solid rgba(var(--primary-rgb), 0.1);
+        }
+        
+        .portfolio-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(var(--primary-rgb), 0.2), var(--glow);
+            border-color: rgba(var(--primary-rgb), 0.4);
+        }
+        
+        .portfolio-img {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-img::before {
+            opacity: 1;
+        }
+        
+        .portfolio-img i {
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            transition: all 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-img i {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .portfolio-content {
+            padding: 2rem;
+        }
+        
+        .portfolio-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .portfolio-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .portfolio-link:hover::after {
+            transform: translateX(0);
+        }
+        
+        .portfolio-link i {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        .portfolio-link:hover {
+            color: var(--secondary);
+        }
+        
+        /* Lábléc */
+        footer {
+            background: var(--footer-bg);
+            color: #e6d6ff;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 2px solid rgba(var(--primary-rgb), 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #e6d6ff;
+            border-radius: 50%;
+            margin: 0 0.7rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(var(--primary-rgb), 0.3);
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--glow);
+            border-color: transparent;
+        }
+        
+        footer p {
+            color: #c9b3ff;
+            opacity: 0.8;
+        }
+        
+        /* Animációk */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Dark theme specifikus stílusok */
+        [data-theme="dark"] body {
+            color-scheme: dark;
+        }
+        
+        [data-theme="dark"] .portfolio-content p {
+            color: #c9b3ff;
+        }
+        
+        /* Rendszerpreferencia alapján automatikus beállítás */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --primary: #9c4dff;
+                --secondary: #b366ff;
+                --accent: #e68fff;
+                --dark: #0a0615;
+                --darker: #05030a;
+                --light: #1a1029;
+                --gray: #2d1b47;
+                --card-bg: #231734;
+                --text: #e6d6ff;
+                --bg-primary: linear-gradient(135deg, #0a0615 0%, #140c1f 100%);
+                --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                --glow: 0 0 20px rgba(156, 77, 255, 0.4);
+                --header-bg: rgba(26, 16, 41, 0.95);
+                --footer-bg: linear-gradient(135deg, #0a0615 0%, #05030a 100%);
+            }
+        }
+        
+        /* Reszponzív stílusok */
+        @media (max-width: 992px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                margin-top: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.7rem 0;
+            }
+            
+            .theme-switcher {
+                position: absolute;
+                top: 1rem;
+                right: 4rem;
+                margin-left: 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 10rem 0 6rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio {
+                padding: 6rem 0;
+            }
+            
+            .theme-switcher {
+                top: 0.8rem;
+                right: 3.5rem;
+            }
+        }
+        
+        /* Speciális animációk */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+        
+        .delay-5 {
+            animation-delay: 1s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fejléc -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>Portfólió</span>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home" class="active">Kezdőlap</a></li>
+                        <li><a href="#portfolio">Portfólió</a></li>
+                    </ul>
+                </nav>
+                <!-- Téma váltó gomb -->
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-label">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                        <span class="theme-ball"></span>
+                    </label>
+                </div>
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero rész -->
+    <section class="hero" id="home">
+        <canvas id="particles-canvas"></canvas>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Webfejlesztői Portfólió</h1>
+                <p>Üdvözöllek a portfóliómban! Itt bemutatom legjobb weboldalaimat, amelyeket eddig készítettem.</p>
+                <a href="#portfolio" class="btn floating">Nézd meg a munkáim</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólió rész -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfólió</h2>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Portfólió elemek -->
+                <div class="portfolio-item delay-1">
+                    <div class="portfolio-img">
+                        <i class="fas fa-table-tennis-paddle-ball"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Tennisz játék</h3>
+                        <p>Interaktív tennisz játék JavaScript-ben, amely a böngészőben játszható.</p>
+                        <a href="https://tthleila.github.io/tenisz/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-2">
+                    <div class="portfolio-img">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Színözön</h3>
+                        <p>Kreatív színes webes alkalmazás, amely lehetővé teszi a színek keverését és mentését.</p>
+                        <a href="https://tthleila.github.io/szinozon/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-3">
+                    <div class="portfolio-img">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>2048</h3>
+                        <p>Népszerű 2048 játék webes változata, reszponzív designnal.</p>
+                        <a href="https://tthleila.github.io/2048/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-4">
+                    <div class="portfolio-img">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Szöveges kalandjáték</h3>
+                        <p>Interaktív szöveges kalandjáték, amely a felhasználó döntéseit követi.</p>
+                        <a href="https://tthleila.github.io/szovegeskalandjatek/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-5">
+                    <div class="portfolio-img">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Szókereső</h3>
+                        <p>Szókereső játék, amelyben a felhasználónak meg kell találnia a rejtett szavakat.</p>
+                        <a href="https://tthleila.github.io/szokereso/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>SzakmaFeszt</h3>
+                        <p>Oktatási esemény weboldala, amely információkat nyújt a résztvevők számára.</p>
+                        <a href="https://tthleila.github.io/szakmafeszt/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-1">
+                    <div class="portfolio-img">
+                        <i class="fas fa-snake"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Snake</h3>
+                        <p>Klasszikus Snake játék modern megközelítésben, JavaScript-ben megvalósítva.</p>
+                        <a href="https://tthleila.github.io/snake/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-2">
+                    <div class="portfolio-img">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Memória</h3>
+                        <p>Memória játék, amely fejleszti a koncentrációt és a memóriát.</p>
+                        <a href="https://tthleila.github.io/memoria/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-3">
+                    <div class="portfolio-img">
+                        <i class="fas fa-chess-board"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Malom</h3>
+                        <p>Klasszikus malom játék digitális változata két játékos részére.</p>
+                        <a href="https://tthleila.github.io/malom/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-4">
+                    <div class="portfolio-img">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Másodfokú egyenlet</h3>
+                        <p>Eszköz másodfokú egyenletek megoldásához és vizualizációjához.</p>
+                        <a href="https://tthleila.github.io/masodfokuegyenlet/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item delay-5">
+                    <div class="portfolio-img">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Kalandjáték & Igaz/Hamis</h3>
+                        <p>Kombinált játék, amely egyesíti a kalandjátékot és az igaz/hamis kérdéseket.</p>
+                        <a href="https://tthleila.github.io/szkjigazhamis/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>MMTK Judo</h3>
+                        <p>Sportegyesület weboldala a judo szakosztály számára.</p>
+                        <a href="https://tthleila.github.io/mmtkjudo/" class="portfolio-link">Megtekintés <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lábléc -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/tthleila" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="mailto:tothleilaanasztazia@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2025 Tóth Leila Portfólió. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Canvas-alapú modern részecskerendszer
+        class ParticleSystem {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.particles = [];
+                this.mouse = { x: 0, y: 0, radius: 100 };
+                
+                this.init();
+                this.animate();
+            }
+            
+            init() {
+                // Canvas méretezése
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                
+                // Egérkövetés
+                this.canvas.addEventListener('mousemove', (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mouse.x = e.clientX - rect.left;
+                    this.mouse.y = e.clientY - rect.top;
+                });
+                
+                // Részecskék generálása
+                this.createParticles(80);
+            }
+            
+            resize() {
+                this.canvas.width = this.canvas.offsetWidth;
+                this.canvas.height = this.canvas.offsetHeight;
+            }
+            
+            createParticles(count) {
+                this.particles = [];
+                const colors = [
+                    '#8a2be2', // Lila
+                    '#9b30ff', // Világosabb lila
+                    '#da70d6', // Rózsaszínes lila
+                    '#9370db'  // Közép lilás
+                ];
+                
+                for (let i = 0; i < count; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: Math.random() * 3 + 1,
+                        speedX: Math.random() * 2 - 1,
+                        speedY: Math.random() * 2 - 1,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        originalSize: Math.random() * 3 + 1
+                    });
+                }
+            }
+            
+            drawParticles() {
+                this.particles.forEach(particle => {
+                    // Részecske rajzolása
+                    this.ctx.beginPath();
+                    this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    this.ctx.fillStyle = particle.color;
+                    this.ctx.fill();
+                    
+                    // Vonalak részecskék között
+                    this.particles.forEach(otherParticle => {
+                        const dx = particle.x - otherParticle.x;
+                        const dy = particle.y - otherParticle.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            this.ctx.beginPath();
+                            this.ctx.strokeStyle = `rgba(138, 43, 226, ${0.2 * (1 - distance/100)})`;
+                            this.ctx.lineWidth = 0.5;
+                            this.ctx.moveTo(particle.x, particle.y);
+                            this.ctx.lineTo(otherParticle.x, otherParticle.y);
+                            this.ctx.stroke();
+                        }
+                    });
+                });
+            }
+            
+            updateParticles() {
+                this.particles.forEach(particle => {
+                    // Mozgás
+                    particle.x += particle.speedX * 0.5;
+                    particle.y += particle.speedY * 0.5;
+                    
+                    // Egér közelében - megnöveljük a méretet
+                    const dx = this.mouse.x - particle.x;
+                    const dy = this.mouse.y - particle.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < this.mouse.radius) {
+                        particle.size = Math.min(particle.originalSize * 2, 6);
+                        // Tasítás az egeremtől
+                        const force = (this.mouse.radius - distance) / this.mouse.radius;
+                        particle.x -= dx * force * 0.05;
+                        particle.y -= dy * force * 0.05;
+                    } else {
+                        particle.size = particle.originalSize;
+                    }
+                    
+                    // Szélek visszapattintása
+                    if (particle.x > this.canvas.width) particle.x = 0;
+                    else if (particle.x < 0) particle.x = this.canvas.width;
+                    
+                    if (particle.y > this.canvas.height) particle.y = 0;
+                    else if (particle.y < 0) particle.y = this.canvas.height;
+                });
+            }
+            
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Gradiens háttér
+                const gradient = this.ctx.createLinearGradient(0, 0, this.canvas.width, this.canvas.height);
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                if (currentTheme === 'dark') {
+                    gradient.addColorStop(0, 'rgba(26, 16, 41, 0.1)');
+                    gradient.addColorStop(1, 'rgba(20, 12, 31, 0.05)');
+                } else {
+                    gradient.addColorStop(0, 'rgba(240, 230, 255, 0.1)');
+                    gradient.addColorStop(1, 'rgba(230, 214, 255, 0.05)');
+                }
+                this.ctx.fillStyle = gradient;
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                this.updateParticles();
+                this.drawParticles();
+                
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // Dark/light mód kezelése
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.init();
+            }
+            
+            init() {
+                // Ellenőrizzük a localStorage-t és a rendszerpreferenciát
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                // Alapértelmezett téma beállítása
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    this.setTheme('dark');
+                    if (this.themeToggle) this.themeToggle.checked = true;
+                }
+                
+                // Toggle eseményfigyelő
+                if (this.themeToggle) {
+                    this.themeToggle.addEventListener('change', () => {
+                        const theme = this.themeToggle.checked ? 'dark' : 'light';
+                        this.setTheme(theme);
+                        localStorage.setItem('theme', theme);
+                    });
+                }
+                
+                // Rendszerpreferencia változásának figyelése
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    if (!localStorage.getItem('theme')) {
+                        const theme = e.matches ? 'dark' : 'light';
+                        this.setTheme(theme);
+                        if (this.themeToggle) this.themeToggle.checked = e.matches;
+                    }
+                });
+            }
+            
+            setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                
+                // Smooth átmenet
+                document.body.style.opacity = 0;
+                setTimeout(() => {
+                    document.body.style.transition = 'opacity 0.3s ease';
+                    document.body.style.opacity = 1;
+                }, 10);
+            }
+        }
+
+        // Mobil menü kezelése
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+
+        // Gördülés simítása anchor linkekhez
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Aktív menüpont frissítése
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Mobil menü bezárása
+                    document.getElementById('nav-menu').classList.remove('show');
+                }
+            });
+        });
+
+        // Scroll animációk
+        function checkScroll() {
+            // Header változtatása scrollozáskor
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Portfólió elemek animációja
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            portfolioItems.forEach(item => {
+                const itemTop = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (itemTop < windowHeight - 100) {
+                    item.classList.add('visible');
+                }
+            });
+            
+            // Aktív menüpont frissítése scroll alapján
+            const sections = document.querySelectorAll('section');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Eseményfigyelők
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', function() {
+            checkScroll();
+        });
+        
+        // Inicializálás
+        document.addEventListener('DOMContentLoaded', () => {
+            // Portfólió elemek animációjának késleltetése
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            portfolioItems.forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            // Részecskerendszer inicializálása
+            const canvas = document.getElementById('particles-canvas');
+            if (canvas) {
+                new ParticleSystem(canvas);
+            }
+            
+            // Téma kezelő inicializálása
+            new ThemeManager();
+            
+            // Opcionális: Témaváltás billentyűparancs (Ctrl/Cmd + T)
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 't') {
+                    e.preventDefault();
+                    const themeManager = new ThemeManager();
+                    const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    themeManager.setTheme(newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    document.getElementById('theme-toggle').checked = newTheme === 'dark';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
